@@ -1,13 +1,13 @@
 # zpire waves
 
 zpire is a SPIRE server and a SPIRE agent, `zpire-server` and `zpire-agent`.
-The first ten waves are specified and planned. They are not tasked, and
-nothing in this repository implements them yet. Each wave depends on the
-ones in its row. They edit the same two programs, so they are implemented
-in order, one at a time.
+The first ten waves are specified and planned. Wave 001 is tasked in
+`specs/001-server-ca/tasks.md`. Nothing in this repository implements a
+wave yet. Each wave depends on the ones in its row. They edit the same two
+programs, so they are implemented in order, one at a time.
 
-`.specify/feature.json` points at `specs/001-server-ca`, which is the wave
-to task next. The next Spec Kit command is `/speckit-tasks` on that wave.
+`.specify/feature.json` points at `specs/001-server-ca`. The next Spec Kit
+command is `/speckit-implement` on that wave.
 
 A SPIRE command, flag, or config key that no specified wave accepts is
 rejected. It is not ignored.
