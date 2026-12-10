@@ -4,6 +4,24 @@ import Base from "../layouts/Base.astro";
 import { highlight } from "../lib/highlight";
 import { healthCommand, healthOutput, installCommand } from "../lib/samples";
 import { url } from "../lib/url";
+
+const benches = [
+  { name: "zpire 0.0.0", time: "251,154 ns", ours: true },
+  { name: "crypto/x509 1.27.4", time: "39,512 ns", ours: false },
+  { name: "OpenSSL 4.1.1", time: "46,795 ns", ours: false },
+  { name: "node:crypto 24.19.0", time: "53,156 ns", ours: false },
+  { name: "cryptography 51.0.1", time: "53,463 ns", ours: false },
+];
+
+function parseNs(value: string): number {
+  return Number(value.replace(/[^\d]/g, ""));
+}
+
+const fastest = Math.min(...benches.map((row) => parseNs(row.time)));
+
+function barWidth(value: string): string {
+  return `${Math.max(8, Math.round((fastest / parseNs(value)) * 100))}%`;
+}
 ---
 
 <Base title="zpire — A SPIRE server for one trust domain." description="zpire-server run creates the authority for one trust domain.">
@@ -41,6 +59,45 @@ import { url } from "../lib/url";
       </div>
     </div>
   </div>
+
+  <section class="section" id="benchmarks">
+    <div class="wrap">
+      <p class="label">Benchmarks</p>
+      <h2>Nanoseconds to check an authority.</h2>
+      <p class="section-lead">Checking one self-signed authority. A cell is the median nanoseconds to accept its issuer, validity, and signature, and this run is not a ranking.</p>
+      <div class="table-scroll">
+        <table class="bench">
+          <caption class="sr-only">
+            Median nanoseconds to check one self-signed authority. A longer bar is a faster check.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Target</th>
+              <th class="num-col" scope="col">check</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              benches.map((row) => (
+                <tr class={row.ours ? "ours" : undefined}>
+                  <th scope="row">
+                    <span class="target">{row.name}</span>
+                  </th>
+                  <td class="num-col">
+                    <span class="filter">
+                      <span class="track" aria-hidden="true"><i style={`width: ${barWidth(row.time)}`} /></span>
+                      <span class="time">{row.time}</span>
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><a href="https://github.com/dbrrt/zpire/blob/main/bench/README.md">How we measured</a></p>
+    </div>
+  </section>
 
   <section class="section" id="contract">
     <div class="wrap">

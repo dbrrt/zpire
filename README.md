@@ -15,6 +15,7 @@
 <a href="#quick-start">Quick start</a> ·
 <a href="#usage">Usage</a> ·
 <a href="#build-from-source">Build from source</a> ·
+<a href="#benchmarks">Benchmarks</a> ·
 <a href="#security">Security</a>
 </p>
 
@@ -91,6 +92,20 @@ Clone the repo. Tasks use Zig 0.16.0.
 | --- | --- |
 | `zig build` | Install `zpire-server` under `zig-out/bin` |
 | `zig build test` | Run the tests. Each test starts its own server |
+| `zig build bench` | Time the authority check. Always ReleaseFast |
+| `./bench/run.sh` | Time the same check against the other libraries |
+
+## Benchmarks
+
+`./bench/run.sh` times checking one self-signed authority: each cell is the median nanoseconds to parse that certificate and accept its issuer, validity, and signature, and this local run is not a ranking ([method](bench/README.md)).
+
+| Target | check |
+| --- | ---: |
+| **zpire 0.0.0** | **251,154 ns** |
+| crypto/x509 1.27.4 | 39,512 ns |
+| OpenSSL 4.1.1 | 46,795 ns |
+| node:crypto 24.19.0 | 53,156 ns |
+| cryptography 51.0.1 | 53,463 ns |
 
 ## Security
 

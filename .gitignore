@@ -1,5 +1,8 @@
 .zig-cache/
 zig-out/
+bench/authority.der
+bench/py/.venv/
+bench/c/check
 apps/site/node_modules/
 apps/site/dist/
 apps/site/.astro/

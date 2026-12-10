@@ -846,6 +846,7 @@ h2 {
 .bench .mob { display: none; }
 .bench tbody tr:last-child th,
 .bench tbody tr:last-child td { border-bottom: 0; }
+.bench tr.ours { background: var(--ours); }
 .bench th.ours,
 .bench td.ours { background: var(--ours); }
 .bench th,
@@ -894,6 +895,7 @@ th.num-col { text-align: right; font-variant-numeric: tabular-nums; }
   background: #64748b;
 }
 
+.bench tr.ours .track i,
 .bench td.ours .track i { background: var(--grad); }
 
 .facts {
