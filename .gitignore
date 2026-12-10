@@ -1,0 +1,10 @@
+.zig-cache/
+zig-out/
+*.log
+.env*
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/

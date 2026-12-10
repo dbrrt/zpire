@@ -1,0 +1,12 @@
+.{
+    .fingerprint = 0x79a8d1e3b5ae5014,
+    .name = .zpire,
+    .version = "0.0.0",
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
