@@ -1,0 +1,81 @@
+---
+import DocsNav from "../components/DocsNav.astro";
+import Base from "../layouts/Base.astro";
+
+---
+
+<Base title="Reference — zpire" description="Commands and config keys for zpire-server." mainClass="wrap guide">
+  <DocsNav page="reference" />
+
+  <article class="prose">
+    <h1 class="sr-only">Reference</h1>
+
+    <h2 id="commands">Commands</h2>
+    <p><span class="mono">-socketPath &lt;path&gt;</span> on <span class="mono">healthcheck</span> or <span class="mono">bundle show</span> connects there. The default is <span class="mono">socket_path</span>.</p>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="mono">zpire-server run -config &lt;file&gt;</span></td>
+          <td>Starts the server and stays in the foreground.</td>
+        </tr>
+        <tr>
+          <td><span class="mono">zpire-server healthcheck</span></td>
+          <td>Prints <span class="mono">Server is healthy.</span></td>
+        </tr>
+        <tr>
+          <td><span class="mono">zpire-server bundle show</span></td>
+          <td>Prints the authority.</td>
+        </tr>
+        <tr>
+          <td><span class="mono">zpire-server bundle show -format pem</span></td>
+          <td>Prints the authority.</td>
+        </tr>
+        <tr>
+          <td><span class="mono">zpire-server bundle show -format spiffe</span></td>
+          <td>Prints the bundle document.</td>
+        </tr>
+        <tr>
+          <td><span class="mono">zpire-server --version</span></td>
+          <td>Prints <span class="mono">zpire-server 0.0.0</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="config">Config</h2>
+    <p><span class="mono">data_dir</span> and <span class="mono">trust_domain</span> are required. A trust domain is lowercase letters, digits, <span class="mono">.</span>, <span class="mono">-</span>, and <span class="mono">_</span>. A duration is a positive integer with an optional <span class="mono">s</span>, <span class="mono">m</span>, or <span class="mono">h</span>. Any other key is rejected, and no directory is created.</p>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="mono">socket_path</span></td>
+          <td>Where <span class="mono">healthcheck</span> and <span class="mono">bundle show</span> connect. Default <span class="mono">/tmp/spire-server/private/api.sock</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="mono">node_socket_path</span></td>
+          <td>Opened with the server. An accepted connection is closed. Default <span class="mono">/tmp/spire-server/private/node.sock</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="mono">ca_ttl</span></td>
+          <td>Authority lifetime. Default <span class="mono">24h</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="mono">ca_key_type</span></td>
+          <td>Accepts <span class="mono">ec-p256</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="mono">default_x509_svid_ttl</span></td>
+          <td>Recorded with the authority. Default <span class="mono">1h</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="mono">default_jwt_svid_ttl</span></td>
+          <td>Recorded with the authority. Default <span class="mono">5m</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+</Base>

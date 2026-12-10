@@ -1,0 +1,65 @@
+---
+import CodeBlock from "../components/CodeBlock.astro";
+import DocsNav from "../components/DocsNav.astro";
+import Base from "../layouts/Base.astro";
+import { highlight } from "../lib/highlight";
+import {
+  bundleCommand,
+  healthCommand,
+  installCommand,
+  runCommand,
+  serverConfig,
+  spiffeCommand,
+  versionCommand,
+} from "../lib/samples";
+import { url } from "../lib/url";
+---
+
+<Base title="Guide — zpire" description="zpire-server run creates the authority, then healthcheck prints Server is healthy." mainClass="wrap guide">
+  <DocsNav page="guide" />
+
+  <article class="prose">
+    <h1 class="sr-only">Guide</h1>
+
+    <h2 id="install">Install</h2>
+    <p>Zig 0.16.0.</p>
+    <CodeBlock label="Shell" copy={installCommand} code={highlight(installCommand, "shell")} />
+    <p>The binary is <span class="mono">zig-out/bin/zpire-server</span>.</p>
+
+    <h2 id="run">Run</h2>
+    <p><span class="mono">run</span> stays in the foreground.</p>
+    <CodeBlock label="server.conf" copy={serverConfig} code={highlight(serverConfig, "config")} />
+    <CodeBlock label="Shell" copy={runCommand} code={highlight(runCommand, "shell")} />
+
+    <h2 id="health">Health</h2>
+    <p><span class="mono">healthcheck</span> prints <span class="mono">Server is healthy.</span></p>
+    <CodeBlock label="Shell" copy={healthCommand} code={highlight(healthCommand, "shell")} />
+
+    <h2 id="bundle">Bundle</h2>
+    <p><span class="mono">bundle show</span> prints the authority.</p>
+    <CodeBlock label="Shell" copy={bundleCommand} code={highlight(bundleCommand, "shell")} />
+
+    <h2 id="rules">Rules</h2>
+    <p><span class="mono">{versionCommand}</span> prints <span class="mono">zpire-server 0.0.0</span>.</p>
+    <CodeBlock label="Shell" copy={versionCommand} code={highlight(versionCommand, "shell")} />
+    <p><span class="mono">-socketPath &lt;path&gt;</span> on <span class="mono">healthcheck</span> or <span class="mono">bundle show</span> connects there. The default is <span class="mono">socket_path</span>.</p>
+    <p><span class="mono">bundle show -format pem</span> prints the authority. <span class="mono">-format spiffe</span> prints the bundle document.</p>
+    <CodeBlock label="Shell" copy={spiffeCommand} code={highlight(spiffeCommand, "shell")} />
+    <p><span class="mono">data_dir</span> and <span class="mono">trust_domain</span> are required. A trust domain is lowercase letters, digits, <span class="mono">.</span>, <span class="mono">-</span>, and <span class="mono">_</span>. A duration is a positive integer with an optional <span class="mono">s</span>, <span class="mono">m</span>, or <span class="mono">h</span>. Any other key is rejected, and no directory is created.</p>
+    <p>The keys and their defaults are on the <a href={url("reference/#config")}>config reference</a>.</p>
+    <p>A second start while that directory is in use exits.</p>
+    <p><span class="mono">healthcheck</span> and <span class="mono">bundle show</span> answer only for the user that started the server or for root, so run them as that user.</p>
+
+    <h2 id="build">Build</h2>
+    <p>Clone the repo. Tasks use Zig 0.16.0.</p>
+    <table>
+      <thead>
+        <tr><th>Task</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="mono">zig build</span></td><td>Install <span class="mono">zpire-server</span> under <span class="mono">zig-out/bin</span></td></tr>
+        <tr><td><span class="mono">zig build test</span></td><td>Run the tests. Each test starts its own server</td></tr>
+      </tbody>
+    </table>
+  </article>
+</Base>

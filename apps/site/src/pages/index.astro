@@ -1,0 +1,81 @@
+---
+import CodeBlock from "../components/CodeBlock.astro";
+import Base from "../layouts/Base.astro";
+import { highlight } from "../lib/highlight";
+import { healthCommand, healthOutput, installCommand } from "../lib/samples";
+import { url } from "../lib/url";
+---
+
+<Base title="zpire — A SPIRE server for one trust domain." description="zpire-server run creates the authority for one trust domain.">
+  <section class="hero">
+    <div class="wrap">
+      <h1>A SPIRE server<br class="h1-break" /> for one trust domain.</h1>
+      <div class="actions">
+        <a class="button" href="https://github.com/dbrrt/zpire">View on GitHub</a>
+        <a class="button button-quiet" href={url("guide/")}>Read the guide</a>
+      </div>
+      <div class="hero-grid">
+        <div class="proof-wrap">
+          <figure class="proof">
+            <div class="proof-body">
+              <CodeBlock label="Command" copy={healthCommand} code={highlight(healthCommand, "shell")} />
+              <CodeBlock label="Standard output" copy={healthOutput} code={highlight(healthOutput, "text")} night />
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="install-section" id="install">
+    <div class="wrap">
+      <div class="install-block">
+        <h2 class="install-title">Install</h2>
+        <p>Zig 0.16.0.</p>
+        <div class="terminal">
+          <span class="term-label">Shell</span>
+          <button class="copy" type="button" data-copy={installCommand}>Copy</button>
+          <code set:html={highlight(installCommand, "shell")} />
+        </div>
+        <p class="install-note">The binary is <span class="mono">zig-out/bin/zpire-server</span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="contract">
+    <div class="wrap">
+      <p class="label">How it works</p>
+      <h2>One authority for the trust domain.</h2>
+      <ul class="facts">
+        <li>
+          <div class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 8 4-1 7-4 7-8V6l-7-3z" /><path d="m9 12 2 2 4-4" /></svg>
+          </div>
+          <strong>Create the authority</strong>
+          <span>The first start creates the authority. A later start on the same directory keeps it.</span>
+        </li>
+        <li>
+          <div class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h10" /></svg>
+          </div>
+          <strong>Read it back</strong>
+          <span><span class="mono">healthcheck</span> prints <span class="mono">Server is healthy.</span> <span class="mono">bundle show</span> prints the authority.</span>
+        </li>
+        <li>
+          <div class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+          </div>
+          <strong>Hold the directory</strong>
+          <span>A second start while that directory is in use exits.</span>
+        </li>
+        <li>
+          <div class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m6 6 12 12" /></svg>
+          </div>
+          <strong>Refuse the rest</strong>
+          <span>An unknown command is rejected. An unknown config key is rejected, and no directory is created.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
